@@ -1,0 +1,10 @@
+{
+  "name": "st-xpgacha",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SillyTavern 灵感词库（多平台 XP 标签库 + 随机抽卡 + 自定义编辑 + 导出）",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}
