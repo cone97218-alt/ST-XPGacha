@@ -281,21 +281,12 @@ function buildPanel() {
   modalEl.className = 'xpg-modal';
   stopBubble(modalEl);
 
-  // Header
+  // Header (no crowded title — spacious pure-icon toolbar)
   const header = doc.createElement('div');
   header.className = 'xpg-header';
 
-  const titleWrap = doc.createElement('div');
-  titleWrap.className = 'xpg-title-wrap';
-  const title = doc.createElement('span');
-  title.className = 'xpg-title';
-  title.textContent = '灵感词库';
-  countBadgeEl = doc.createElement('span');
-  countBadgeEl.className = 'xpg-count-badge';
-  titleWrap.append(title, countBadgeEl);
-
-  const toolbar = doc.createElement('div');
-  toolbar.className = 'xpg-toolbar';
+  const leftTools = doc.createElement('div');
+  leftTools.className = 'xpg-toolbar';
 
   numInputEl = doc.createElement('input');
   numInputEl.type = 'number';
@@ -322,6 +313,15 @@ function buildPanel() {
     renderDrawStrip();
   });
 
+  countBadgeEl = doc.createElement('span');
+  countBadgeEl.className = 'xpg-count-badge';
+  countBadgeEl.title = '当前词库总数';
+
+  leftTools.append(numInputEl, btnDiceAll, btnDiceOne, countBadgeEl);
+
+  const rightTools = doc.createElement('div');
+  rightTools.className = 'xpg-toolbar';
+
   editBtnEl = makeIconBtn(ICONS.edit, '编辑词库（新增/删除）');
   editBtnEl.addEventListener('click', () => {
     isEditing = !isEditing;
@@ -339,8 +339,8 @@ function buildPanel() {
   const btnClose = makeIconBtn(ICONS.close, '关闭');
   btnClose.addEventListener('click', () => closePanel());
 
-  toolbar.append(numInputEl, btnDiceAll, btnDiceOne, editBtnEl, btnExport, btnRefresh, btnClose);
-  header.append(titleWrap, toolbar);
+  rightTools.append(editBtnEl, btnExport, btnRefresh, btnClose);
+  header.append(leftTools, rightTools);
 
   // Controls (Search + Tabs)
   const controls = doc.createElement('div');

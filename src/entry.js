@@ -1,5 +1,4 @@
 import { doc, notify, onCleanup, runtimeAbort } from './host.js';
-import { ICONS } from './ui/icons.js';
 import { openPanel } from './ui/panel.js';
 
 const ENTRY_ID = 'st_xpgacha_magic_entry';
@@ -14,12 +13,8 @@ function injectMagicEntry() {
   item.className = 'list-group-item flex-container flexGap5 interactable';
   item.tabIndex = 0;
 
-  const icon = doc.createElement('span');
-  icon.style.display = 'inline-flex';
-  icon.style.alignItems = 'center';
-  icon.style.justifyContent = 'center';
-  icon.style.width = '18px';
-  icon.innerHTML = ICONS.wand;
+  const icon = doc.createElement('i');
+  icon.className = 'fa-solid fa-fw fa-tags';
 
   const label = doc.createElement('span');
   label.textContent = '灵感词库';
